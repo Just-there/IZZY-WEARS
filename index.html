@@ -1,0 +1,1437 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>IZZY — Digital Luxury Streetwear Universe</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet" />
+<style>
+:root {
+  --bg: #050505;
+  --haze: #111118;
+  --border: rgba(255,255,255,0.08);
+  --iris: oklch(0.78 0.13 285);
+  --iris-hex: #9090f0;
+  --iris-soft: rgba(144,144,240,0.14);
+  --fg: rgba(255,255,255,0.92);
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
+html{color-scheme:dark;scroll-behavior:smooth;}
+body{background:var(--bg);color:var(--fg);font-family:'Space Grotesk',ui-sans-serif,system-ui,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:hidden;}
+::selection{background:rgba(144,144,240,0.35);color:#fff;}
+::-webkit-scrollbar{width:6px;}
+::-webkit-scrollbar-track{background:#050505;}
+::-webkit-scrollbar-thumb{background:rgba(144,144,240,0.25);}
+a{color:inherit;text-decoration:none;}
+img{display:block;max-width:100%;}
+button{cursor:pointer;background:none;border:none;color:inherit;font-family:inherit;}
+input,textarea{font-family:inherit;}
+
+/* ─── Utilities ─── */
+.eyebrow{font-size:10px;letter-spacing:.35em;text-transform:uppercase;color:var(--iris-hex);}
+.hairline-label{font-size:9px;letter-spacing:.3em;text-transform:uppercase;color:rgba(255,255,255,.28);}
+.text-label{font-size:10px;letter-spacing:.25em;text-transform:uppercase;color:rgba(255,255,255,.4);}
+.text-stroke{color:transparent;-webkit-text-stroke:1px rgba(144,144,240,0.7);}
+.hairline{border:.5px solid var(--border);}
+.hairline-t{border-top:.5px solid var(--border);}
+.hairline-b{border-bottom:.5px solid var(--border);}
+.hairline-r{border-right:.5px solid var(--border);}
+.glass{background:rgba(5,5,5,.7);backdrop-filter:blur(24px);-webkit-backdrop-filter:blur(24px);}
+.iris-glow{box-shadow:0 0 40px -10px rgba(144,144,240,0.4);}
+.bg-iris-soft{background:var(--iris-soft);}
+.bg-haze{background:var(--haze);}
+
+/* ─── Page System ─── */
+.page{display:none;animation:fadeUp .4s ease both;}
+.page.active{display:block;}
+@keyframes fadeUp{from{opacity:0;transform:translateY(16px);}to{opacity:1;transform:translateY(0);}}
+@keyframes scan{0%{transform:translateY(0);opacity:0;}10%{opacity:1;}90%{opacity:1;}100%{transform:translateY(100vh);opacity:0;}}
+@keyframes ticker{from{transform:translateX(0);}to{transform:translateX(-50%);}}
+@keyframes pulseDot{0%,100%{opacity:.2;transform:scale(.8);}50%{opacity:1;transform:scale(1.1);}}
+@keyframes shimmer{0%{background-position:-200% 0;}100%{background-position:200% 0;}}
+@keyframes countUp{from{opacity:0;}to{opacity:1;}}
+
+/* ─── NAV ─── */
+#nav{position:sticky;top:0;z-index:50;border-bottom:.5px solid var(--border);}
+.nav-inner{display:flex;height:64px;align-items:center;justify-content:space-between;padding:0 24px;}
+@media(min-width:768px){.nav-inner{padding:0 40px;}}
+.nav-logo{font-size:20px;font-weight:700;letter-spacing:.5em;color:var(--fg);}
+.nav-links{display:none;gap:36px;}
+@media(min-width:1024px){.nav-links{display:flex;}}
+.nav-link{font-size:10px;text-transform:uppercase;letter-spacing:.25em;color:rgba(255,255,255,.45);transition:color .2s;}
+.nav-link:hover,.nav-link.active{color:var(--iris-hex);}
+.nav-icons{display:flex;align-items:center;gap:8px;}
+.nav-icon-btn{display:none;width:36px;height:36px;place-items:center;color:rgba(255,255,255,.45);transition:color .2s;}
+.nav-icon-btn:hover{color:var(--iris-hex);}
+@media(min-width:768px){.nav-icon-btn{display:grid;}}
+.hamburger{display:grid;width:36px;height:36px;place-items:center;color:rgba(255,255,255,.6);}
+@media(min-width:1024px){.hamburger{display:none;}}
+.mobile-menu{display:none;border-top:.5px solid var(--border);background:var(--bg);padding:24px;animation:fadeUp .2s ease both;}
+.mobile-menu.open{display:block;}
+.mobile-menu ul{list-style:none;display:flex;flex-direction:column;gap:20px;}
+.mobile-link{font-size:12px;text-transform:uppercase;letter-spacing:.3em;color:rgba(255,255,255,.6);transition:color .2s;}
+.mobile-link:hover{color:var(--iris-hex);}
+
+/* ─── TICKER ─── */
+.ticker-wrap{border-top:.5px solid var(--border);border-bottom:.5px solid var(--border);background:rgba(144,144,240,.04);overflow:hidden;padding:12px 0;}
+.ticker-inner{display:flex;gap:80px;white-space:nowrap;animation:ticker 28s linear infinite;width:max-content;}
+.ticker-item{display:flex;align-items:center;gap:16px;font-size:10px;text-transform:uppercase;letter-spacing:.3em;color:rgba(144,144,240,.6);}
+.ticker-dot{width:4px;height:4px;background:var(--iris-hex);border-radius:50%;}
+
+/* ─── HERO ─── */
+.hero{position:relative;min-height:92vh;overflow:hidden;display:flex;align-items:center;background:#050505;}
+.hero-img{position:absolute;right:0;top:0;height:100%;width:100%;object-fit:cover;opacity:.7;}
+@media(min-width:768px){.hero-img{width:58%;}}
+.hero-img-mask{-webkit-mask-image:linear-gradient(to left, rgba(0,0,0,1) 30%, rgba(0,0,0,.6) 70%, transparent 100%);mask-image:linear-gradient(to left, rgba(0,0,0,1) 30%, rgba(0,0,0,.6) 70%, transparent 100%);}
+.hero-corners{position:absolute;inset:0;pointer-events:none;}
+.corner{position:absolute;width:28px;height:28px;border-color:rgba(144,144,240,.4);}
+.corner-tl{top:24px;left:24px;border-top:.5px solid;border-left:.5px solid;}
+.corner-tr{top:24px;right:24px;border-top:.5px solid;border-right:.5px solid;}
+.corner-bl{bottom:24px;left:24px;border-bottom:.5px solid;border-left:.5px solid;}
+.corner-br{bottom:24px;right:24px;border-bottom:.5px solid;border-right:.5px solid;}
+.hero-scan{position:absolute;left:0;right:0;height:1px;background:linear-gradient(to right, transparent, rgba(144,144,240,.4), transparent);animation:scan 6s linear infinite;}
+.hero-content{position:relative;z-index:10;max-width:640px;padding:0 32px;animation:fadeUp .9s ease both;}
+@media(min-width:768px){.hero-content{padding:0 64px;}}
+.hero-title{font-weight:700;font-size:48px;line-height:1;letter-spacing:-.01em;margin-bottom:28px;}
+@media(min-width:768px){.hero-title{font-size:72px;}}
+.hero-desc{font-size:14px;color:rgba(255,255,255,.45);line-height:1.7;max-width:420px;margin-bottom:40px;}
+.hero-btns{display:flex;flex-wrap:wrap;gap:12px;}
+.btn-primary{display:inline-flex;align-items:center;gap:12px;background:var(--iris-soft);border:.5px solid rgba(144,144,240,.6);padding:16px 32px;font-size:11px;text-transform:uppercase;letter-spacing:.3em;color:var(--iris-hex);transition:all .2s;box-shadow:0 0 40px -10px rgba(144,144,240,.4);}
+.btn-primary:hover{background:rgba(144,144,240,.25);}
+.btn-ghost{display:inline-flex;align-items:center;gap:12px;border:.5px solid var(--border);padding:16px 32px;font-size:11px;text-transform:uppercase;letter-spacing:.3em;color:rgba(255,255,255,.6);transition:all .2s;}
+.btn-ghost:hover{color:var(--iris-hex);border-color:rgba(144,144,240,.5);}
+.hero-stats{position:absolute;right:32px;bottom:32px;display:none;gap:40px;z-index:10;}
+@media(min-width:768px){.hero-stats{display:flex;}}
+.hero-stat{text-align:right;}
+.hero-stat-n{font-size:24px;font-weight:700;color:#fff;}
+.hero-stat-l{font-size:9px;letter-spacing:.3em;text-transform:uppercase;color:rgba(255,255,255,.28);margin-top:4px;}
+
+/* ─── SECTION COMMON ─── */
+.section{padding:96px 24px;border-bottom:.5px solid var(--border);}
+@media(min-width:768px){.section{padding:96px 48px;}}
+.section-header{display:flex;align-items:flex-end;justify-content:space-between;margin-bottom:48px;}
+.section-title{font-size:32px;font-weight:700;}
+@media(min-width:768px){.section-title{font-size:40px;}}
+.section-link{font-size:10px;text-transform:uppercase;letter-spacing:.25em;color:rgba(255,255,255,.45);transition:color .2s;}
+.section-link:hover{color:var(--iris-hex);}
+
+/* ─── PRODUCT GRID ─── */
+.product-grid{display:grid;gap:1px;background:var(--border);}
+@media(min-width:768px){.product-grid{grid-template-columns:repeat(3,1fr);}}
+.product-card{background:#050505;transition:background .2s;}
+.product-card:hover{background:var(--haze);}
+.product-img-wrap{position:relative;height:380px;overflow:hidden;}
+.product-img-wrap img{width:100%;height:100%;object-fit:cover;transition:transform .7s;filter:brightness(.9);}
+.product-card:hover .product-img-wrap img{transform:scale(1.05);}
+.product-img-overlay{position:absolute;inset:0;background:linear-gradient(to top, #050505, transparent);}
+.product-tag{position:absolute;top:16px;left:16px;border:.5px solid rgba(144,144,240,.4);background:var(--iris-soft);padding:4px 10px;font-size:9px;text-transform:uppercase;letter-spacing:.2em;color:var(--iris-hex);}
+.product-info{padding:24px;border-top:.5px solid var(--border);display:flex;align-items:center;justify-content:space-between;}
+.product-name{font-size:14px;font-weight:500;}
+.product-sub{font-size:11px;color:rgba(255,255,255,.35);letter-spacing:.1em;margin-top:4px;}
+.product-price{font-weight:700;}
+.product-cta{font-size:10px;color:var(--iris-hex);text-transform:uppercase;letter-spacing:.2em;margin-top:4px;}
+
+/* ─── DROP / WAITLIST ─── */
+.drop-box{display:grid;align-items:center;border:.5px solid var(--border);background:#0a0a0a;}
+@media(min-width:1024px){.drop-box{grid-template-columns:1fr auto;}}
+.drop-inner{display:grid;}
+@media(min-width:768px){.drop-inner{grid-template-columns:240px 1fr;}}
+.drop-img{height:260px;object-fit:cover;opacity:.8;border-bottom:.5px solid var(--border);}
+@media(min-width:768px){.drop-img{border-bottom:none;border-right:.5px solid var(--border);}}
+.drop-body{padding:32px 40px;}
+.progress-track{height:3px;flex:1;max-width:200px;background:rgba(255,255,255,.08);overflow:hidden;}
+.progress-fill{height:100%;background:var(--iris-hex);}
+.countdown{padding:32px 40px;border-top:.5px solid var(--border);display:flex;gap:16px;}
+@media(min-width:1024px){.countdown{border-top:none;border-left:.5px solid var(--border);}}
+.count-unit{text-align:center;}
+.count-n{font-size:48px;font-weight:700;font-variant-numeric:tabular-nums;}
+@media(min-width:768px){.count-n{font-size:56px;}}
+
+/* ─── FEATURE CARDS ─── */
+.feature-grid{display:grid;gap:1px;background:var(--border);border-bottom:.5px solid var(--border);}
+@media(min-width:768px){.feature-grid{grid-template-columns:1fr 1fr;}}
+.feature-card{background:#0a0a0a;padding:40px 64px;position:relative;overflow:hidden;transition:background .2s;display:block;}
+.feature-card:hover{background:var(--haze);}
+.feature-glow{position:absolute;inset:0;opacity:.3;transition:opacity .2s;}
+.feature-card:hover .feature-glow{opacity:.5;}
+.feature-live{display:inline-flex;align-items:center;gap:8px;margin-bottom:24px;color:var(--iris-hex);}
+.feature-live-dot{width:8px;height:8px;border-radius:50%;background:var(--iris-hex);animation:pulseDot 1.2s ease infinite;}
+.feature-live-text{font-size:10px;text-transform:uppercase;letter-spacing:.3em;}
+
+/* ─── MANIFESTO ─── */
+.manifesto{display:grid;gap:40px;padding:96px 24px;align-items:center;border-bottom:.5px solid var(--border);}
+@media(min-width:768px){.manifesto{grid-template-columns:180px 1fr 1fr;padding:96px 48px;gap:64px;}}
+.manifesto-num{font-size:96px;font-weight:700;color:transparent;-webkit-text-stroke:.5px rgba(255,255,255,.1);}
+.manifesto-img{border:.5px solid var(--border);height:240px;overflow:hidden;}
+.manifesto-img img{height:100%;width:100%;object-fit:cover;filter:grayscale(30%) brightness(.75);transition:transform .7s;}
+.manifesto-img:hover img{transform:scale(1.05);}
+
+/* ─── FOOTER ─── */
+footer{border-top:.5px solid var(--border);margin-top:96px;}
+.footer-grid{display:grid;gap:48px;padding:64px 24px;}
+@media(min-width:768px){.footer-grid{grid-template-columns:repeat(4,1fr);padding:64px 40px;}}
+.footer-logo{font-size:20px;font-weight:700;letter-spacing:.5em;color:rgba(255,255,255,.8);}
+.footer-desc{margin-top:16px;font-size:12px;line-height:1.7;color:rgba(255,255,255,.4);max-width:280px;}
+.footer-col-title{font-size:9px;letter-spacing:.3em;text-transform:uppercase;color:rgba(255,255,255,.28);margin-bottom:16px;}
+.footer-col-links{list-style:none;display:flex;flex-direction:column;gap:12px;}
+.footer-col-link{font-size:12px;color:rgba(255,255,255,.5);text-transform:uppercase;letter-spacing:.15em;transition:color .2s;}
+.footer-col-link:hover{color:var(--iris-hex);}
+.footer-signal p{font-size:12px;color:rgba(255,255,255,.4);margin-bottom:12px;}
+.footer-email-row{display:flex;border:.5px solid var(--border);}
+.footer-email-input{flex:1;background:transparent;padding:8px 12px;font-size:12px;color:#fff;outline:none;}
+.footer-email-input::placeholder{color:rgba(255,255,255,.25);}
+.footer-email-btn{background:var(--iris-soft);padding:8px 16px;font-size:10px;text-transform:uppercase;letter-spacing:.2em;color:var(--iris-hex);transition:background .2s;}
+.footer-email-btn:hover{background:rgba(144,144,240,.3);}
+.footer-bottom{border-top:.5px solid var(--border);display:flex;flex-direction:column;align-items:center;gap:12px;padding:24px;text-align:center;}
+@media(min-width:768px){.footer-bottom{flex-direction:row;justify-content:space-between;padding:24px 40px;}}
+.footer-copy{font-size:10px;text-transform:uppercase;letter-spacing:.2em;color:rgba(255,255,255,.2);}
+.footer-socials{display:flex;gap:24px;}
+.footer-social{font-size:10px;text-transform:uppercase;letter-spacing:.2em;color:rgba(255,255,255,.2);transition:color .2s;}
+.footer-social:hover{color:rgba(255,255,255,.5);}
+
+/* ─── WAITLIST MODAL ─── */
+.modal-overlay{position:fixed;inset:0;z-index:100;display:grid;place-items:center;background:rgba(0,0,0,.8);backdrop-filter:blur(12px);padding:16px;animation:fadeUp .3s ease both;}
+.modal-overlay.hidden{display:none;}
+.modal-box{position:relative;width:100%;max-width:440px;border:.5px solid var(--border);background:#0a0a0a;padding:32px;box-shadow:0 0 40px -10px rgba(144,144,240,.4);}
+.modal-close{position:absolute;top:12px;right:12px;color:rgba(255,255,255,.4);transition:color .2s;}
+.modal-close:hover{color:var(--iris-hex);}
+.modal-field{display:block;margin-bottom:12px;}
+.modal-field-label{font-size:9px;text-transform:uppercase;letter-spacing:.3em;color:rgba(255,255,255,.35);}
+.modal-input{width:100%;border:.5px solid var(--border);background:var(--haze);padding:10px 12px;font-size:14px;color:#fff;outline:none;transition:border-color .2s;margin-top:4px;}
+.modal-input:focus{border-color:rgba(144,144,240,.6);}
+.modal-error{font-size:11px;color:#f87171;text-transform:uppercase;letter-spacing:.1em;margin-bottom:8px;}
+.modal-success{text-align:center;padding:24px 0;animation:fadeUp .3s ease both;}
+.success-circle{margin:0 auto 20px;width:64px;height:64px;border-radius:50%;background:var(--iris-soft);border:.5px solid rgba(144,144,240,.5);display:grid;place-items:center;color:var(--iris-hex);box-shadow:0 0 40px -10px rgba(144,144,240,.4);}
+
+/* ─── PAGE HERO BANNER ─── */
+.page-hero{position:relative;overflow:hidden;display:flex;align-items:flex-end;}
+.page-hero-img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.5;}
+.page-hero-grad{position:absolute;inset:0;background:linear-gradient(to top, #050505 0%, rgba(5,5,5,.4) 50%, transparent 100%);}
+.page-hero-content{position:relative;z-index:10;padding:0 24px 64px;}
+@media(min-width:768px){.page-hero-content{padding:0 48px 64px;}}
+
+/* ─── COLLECTIONS ─── */
+.filter-bar{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:40px;}
+.filter-btn{padding:10px 20px;font-size:10px;text-transform:uppercase;letter-spacing:.3em;border:.5px solid var(--border);color:rgba(255,255,255,.5);transition:all .2s;}
+.filter-btn:hover,.filter-btn.active{border-color:rgba(144,144,240,.6);background:var(--iris-soft);color:var(--iris-hex);}
+
+/* ─── FILM PAGE ─── */
+.film-hero{position:relative;height:100vh;min-height:600px;overflow:hidden;background:#000;}
+.film-video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.8;}
+.film-grad{position:absolute;inset:0;background:linear-gradient(to top, #050505, transparent 60%, rgba(5,5,5,.4) 100%);}
+.film-top-bar{position:absolute;top:24px;left:24px;right:24px;display:flex;justify-content:space-between;font-size:10px;text-transform:uppercase;letter-spacing:.3em;color:rgba(255,255,255,.4);}
+.film-center{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:24px;}
+.film-controls{display:flex;align-items:center;gap:12px;margin-top:0;}
+.film-btn{width:56px;height:56px;display:grid;place-items:center;border-radius:50%;transition:all .2s;}
+.film-btn-primary{border:.5px solid rgba(144,144,240,.6);background:var(--iris-soft);color:var(--iris-hex);box-shadow:0 0 40px -10px rgba(144,144,240,.4);}
+.film-btn-primary:hover{background:rgba(144,144,240,.25);}
+.film-btn-ghost{border:.5px solid var(--border);color:rgba(255,255,255,.6);}
+.film-btn-ghost:hover{color:var(--iris-hex);border-color:rgba(144,144,240,.4);}
+
+/* ─── CONFIGURATOR ─── */
+.config-layout{display:grid;gap:1px;background:var(--border);}
+@media(min-width:1024px){.config-layout{grid-template-columns:1fr 400px;}}
+.config-preview{position:relative;min-height:500px;display:flex;align-items:center;justify-content:center;overflow:hidden;}
+.config-canvas{width:100%;height:500px;display:flex;align-items:center;justify-content:center;position:relative;}
+.config-silhouette{width:220px;height:360px;border:.5px solid rgba(144,144,240,.3);position:relative;transition:all .5s;display:flex;align-items:center;justify-content:center;}
+.config-label{font-size:9px;letter-spacing:.3em;text-transform:uppercase;color:rgba(255,255,255,.25);text-align:center;}
+.config-panel{background:#0a0a0a;padding:32px;}
+.config-option-group{margin-bottom:24px;}
+.config-group-title{font-size:9px;letter-spacing:.3em;text-transform:uppercase;color:rgba(255,255,255,.35);margin-bottom:12px;}
+.config-swatches{display:flex;gap:8px;flex-wrap:wrap;}
+.swatch{width:36px;height:36px;cursor:pointer;transition:all .2s;position:relative;}
+.swatch.active::after{content:'';position:absolute;inset:-3px;border:.5px solid var(--iris-hex);}
+.config-mat-list{display:flex;flex-direction:column;gap:6px;}
+.mat-item{padding:12px 16px;border:.5px solid var(--border);cursor:pointer;display:flex;justify-content:space-between;align-items:center;transition:all .2s;}
+.mat-item:hover,.mat-item.active{border-color:rgba(144,144,240,.6);background:var(--iris-soft);}
+.mat-name{font-size:13px;font-weight:500;}
+.mat-desc{font-size:10px;color:rgba(255,255,255,.4);margin-top:2px;}
+.mat-price{font-size:11px;color:var(--iris-hex);}
+.config-style-row{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;}
+.style-item{padding:10px 6px;border:.5px solid var(--border);font-size:10px;text-transform:uppercase;letter-spacing:.2em;text-align:center;cursor:pointer;transition:all .2s;}
+.style-item:hover,.style-item.active{border-color:rgba(144,144,240,.6);background:var(--iris-soft);color:var(--iris-hex);}
+.size-row{display:flex;gap:6px;flex-wrap:wrap;}
+.size-btn{width:48px;height:48px;display:grid;place-items:center;border:.5px solid var(--border);font-size:12px;cursor:pointer;transition:all .2s;}
+.size-btn:hover,.size-btn.active{border-color:rgba(144,144,240,.6);background:var(--iris-soft);color:var(--iris-hex);}
+.config-ai-tip{background:rgba(144,144,240,.06);border:.5px solid rgba(144,144,240,.2);padding:16px;font-size:12px;color:rgba(255,255,255,.6);line-height:1.6;margin-top:8px;}
+.config-price-row{display:flex;align-items:center;justify-content:space-between;padding-top:20px;border-top:.5px solid var(--border);margin-top:20px;}
+.config-price{font-size:28px;font-weight:700;}
+.config-price-sub{font-size:10px;color:rgba(255,255,255,.35);text-transform:uppercase;letter-spacing:.2em;margin-top:2px;}
+
+/* ─── AI STYLIST ─── */
+.stylist-layout{display:grid;height:calc(100vh - 64px);}
+@media(min-width:1024px){.stylist-layout{grid-template-columns:320px 1fr;}}
+.stylist-sidebar{border-right:.5px solid var(--border);padding:24px;display:none;}
+@media(min-width:1024px){.stylist-sidebar{display:block;}}
+.stylist-chat{display:flex;flex-direction:column;height:100%;}
+.chat-messages{flex:1;overflow-y:auto;padding:24px;display:flex;flex-direction:column;gap:16px;}
+.msg-ai,.msg-user{max-width:70%;}
+.msg-ai{align-self:flex-start;}
+.msg-user{align-self:flex-end;}
+.msg-bubble-ai{background:#111118;border:.5px solid var(--border);padding:14px 18px;font-size:14px;color:rgba(255,255,255,.85);line-height:1.6;}
+.msg-bubble-user{background:var(--iris-soft);border:.5px solid rgba(144,144,240,.3);padding:14px 18px;font-size:14px;color:#fff;line-height:1.6;}
+.msg-products{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:8px;max-width:480px;}
+.msg-product{border:.5px solid var(--border);background:#0a0a0a;overflow:hidden;}
+.msg-product img{width:100%;height:100px;object-fit:cover;opacity:.8;}
+.msg-product-info{padding:8px;}
+.msg-product-name{font-size:11px;font-weight:500;}
+.msg-product-price{font-size:10px;color:var(--iris-hex);margin-top:2px;}
+.chat-typing{display:flex;align-items:center;gap:4px;padding:14px 18px;background:#111118;border:.5px solid var(--border);width:fit-content;}
+.typing-dot{width:6px;height:6px;border-radius:50%;background:rgba(255,255,255,.35);animation:pulseDot 1.2s ease infinite;}
+.typing-dot:nth-child(2){animation-delay:.2s;}
+.typing-dot:nth-child(3){animation-delay:.4s;}
+.chat-input-area{border-top:.5px solid var(--border);padding:16px;}
+.chat-prompts{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:12px;}
+.prompt-chip{padding:6px 14px;border:.5px solid var(--border);font-size:10px;text-transform:uppercase;letter-spacing:.15em;color:rgba(255,255,255,.5);cursor:pointer;transition:all .2s;}
+.prompt-chip:hover{color:var(--iris-hex);border-color:rgba(144,144,240,.4);}
+.chat-form{display:flex;border:.5px solid var(--border);}
+.chat-input{flex:1;background:transparent;padding:12px 16px;font-size:14px;color:#fff;outline:none;}
+.chat-input::placeholder{color:rgba(255,255,255,.25);}
+.chat-send{padding:12px 20px;background:var(--iris-soft);color:var(--iris-hex);font-size:10px;text-transform:uppercase;letter-spacing:.2em;transition:background .2s;}
+.chat-send:hover{background:rgba(144,144,240,.25);}
+
+/* ─── SUSTAINABILITY STATS ─── */
+.stats-grid{display:grid;gap:1px;background:var(--border);border-bottom:.5px solid var(--border);}
+@media(min-width:768px){.stats-grid{grid-template-columns:repeat(4,1fr);}}
+.stat-card{background:#0a0a0a;padding:32px 40px;}
+.stat-n{font-size:56px;font-weight:700;color:var(--iris-hex);font-variant-numeric:tabular-nums;}
+.stat-label{font-size:10px;color:rgba(255,255,255,.45);margin-top:12px;text-transform:uppercase;letter-spacing:.2em;line-height:1.5;}
+.two-col{display:grid;gap:40px;padding:96px 24px;align-items:center;border-bottom:.5px solid var(--border);}
+@media(min-width:768px){.two-col{grid-template-columns:1fr 1fr;padding:96px 48px;gap:64px;}}
+
+/* ─── CAREERS ─── */
+.roles-list{border:.5px solid var(--border);}
+.role-row{display:flex;flex-direction:column;gap:16px;padding:20px 28px;border-bottom:.5px solid var(--border);transition:background .2s;}
+.role-row:last-child{border-bottom:none;}
+.role-row:hover{background:rgba(144,144,240,.04);}
+@media(min-width:768px){.role-row{flex-direction:row;align-items:center;justify-content:space-between;}}
+.role-title{font-size:18px;font-weight:500;}
+.role-meta{font-size:11px;color:rgba(255,255,255,.4);text-transform:uppercase;letter-spacing:.2em;margin-top:4px;}
+.apply-btn{border:.5px solid rgba(144,144,240,.4);background:var(--iris-soft);padding:10px 24px;font-size:10px;text-transform:uppercase;letter-spacing:.3em;color:var(--iris-hex);transition:background .2s;align-self:flex-start;white-space:nowrap;}
+.apply-btn:hover{background:rgba(144,144,240,.25);}
+
+/* ─── CONTACT ─── */
+.contact-grid{display:grid;gap:1px;background:var(--border);}
+@media(min-width:1024px){.contact-grid{grid-template-columns:1.2fr 1fr;}}
+.contact-form-wrap{background:#0a0a0a;padding:32px 48px;}
+.field-label{font-size:9px;text-transform:uppercase;letter-spacing:.3em;color:rgba(255,255,255,.35);}
+.field-input{width:100%;border:.5px solid var(--border);background:var(--haze);padding:10px 12px;font-size:14px;color:#fff;outline:none;transition:border-color .2s;margin-top:4px;}
+.field-input:focus{border-color:rgba(144,144,240,.6);}
+.field-textarea{resize:none;}
+.contact-sidebar{background:#0a0a0a;padding:32px 48px;}
+.contact-block{margin-bottom:32px;}
+.contact-block-title{display:flex;align-items:center;gap:8px;font-size:10px;text-transform:uppercase;letter-spacing:.25em;color:rgba(255,255,255,.4);margin-bottom:12px;}
+.contact-block p{font-size:14px;color:rgba(255,255,255,.6);line-height:1.7;}
+.contact-block a{color:var(--iris-hex);}
+.faq-item{border-bottom:.5px solid var(--border);}
+.faq-q{width:100%;text-align:left;padding:16px 0;font-size:13px;color:rgba(255,255,255,.7);display:flex;justify-content:space-between;align-items:center;transition:color .2s;}
+.faq-q:hover{color:#fff;}
+.faq-a{font-size:12px;color:rgba(255,255,255,.45);line-height:1.7;padding-bottom:16px;display:none;}
+.faq-a.open{display:block;}
+
+/* ─── CULTURE CARDS ─── */
+.culture-grid{display:grid;gap:1px;background:var(--border);}
+@media(min-width:768px){.culture-grid{grid-template-columns:repeat(3,1fr);}}
+.culture-card{background:#0a0a0a;overflow:hidden;}
+.culture-card-img{aspect-ratio:4/3;overflow:hidden;}
+.culture-card-img img{width:100%;height:100%;object-fit:cover;opacity:.6;transition:all .7s;}
+.culture-card:hover .culture-card-img img{opacity:.9;transform:scale(1.05);}
+.culture-card-body{padding:24px;}
+.culture-card-title{font-size:18px;font-weight:700;margin-bottom:8px;}
+.culture-card-desc{font-size:14px;color:rgba(255,255,255,.5);line-height:1.6;}
+
+/* ─── PROMO BLOCKS ─── */
+.promo-blocks{display:grid;gap:1px;background:var(--border);}
+@media(min-width:768px){.promo-blocks{grid-template-columns:repeat(3,1fr);}}
+.promo-block{position:relative;height:280px;overflow:hidden;background:#0a0a0a;cursor:pointer;}
+.promo-block img{width:100%;height:100%;object-fit:cover;opacity:.7;transition:all .7s;}
+.promo-block:hover img{opacity:1;transform:scale(1.05);}
+.promo-block-overlay{position:absolute;inset:0;background:linear-gradient(to top, #050505, transparent);}
+.promo-block-content{position:absolute;bottom:0;left:0;padding:24px;}
+.promo-block-sub{font-size:9px;letter-spacing:.3em;text-transform:uppercase;color:rgba(255,255,255,.28);margin-bottom:8px;}
+.promo-block-title{font-size:20px;font-weight:700;}
+.promo-block-cta{font-size:10px;margin-top:12px;text-transform:uppercase;letter-spacing:.3em;color:var(--iris-hex);}
+
+/* ─── TOAST ─── */
+.toast{position:fixed;bottom:24px;right:24px;z-index:200;background:#111118;border:.5px solid rgba(144,144,240,.4);padding:14px 20px;font-size:13px;color:#fff;max-width:320px;animation:fadeUp .3s ease both;display:none;}
+.toast.show{display:block;}
+.toast-title{font-weight:600;margin-bottom:2px;}
+.toast-desc{font-size:11px;color:rgba(255,255,255,.5);}
+
+/* ─── APPLY MODAL ─── */
+.apply-form{display:flex;flex-direction:column;gap:12px;margin-top:20px;}
+.two-col-form{display:grid;grid-template-columns:1fr 1fr;gap:12px;}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<header id="nav" class="glass hairline-b">
+  <div class="nav-inner">
+    <a href="#" onclick="navigate('home')" class="nav-logo">IZZY</a>
+    <nav class="nav-links" id="desktopNav">
+      <a onclick="navigate('collections')" class="nav-link" data-page="collections">Collections</a>
+      <a onclick="navigate('film')" class="nav-link" data-page="film">Film</a>
+      <a onclick="navigate('configurator')" class="nav-link" data-page="configurator">Configurator</a>
+      <a onclick="navigate('stylist')" class="nav-link" data-page="stylist">AI Stylist</a>
+      <a onclick="navigate('sustainability')" class="nav-link" data-page="sustainability">Sustainability</a>
+      <a onclick="navigate('careers')" class="nav-link" data-page="careers">Careers</a>
+      <a onclick="navigate('contact')" class="nav-link" data-page="contact">Contact</a>
+    </nav>
+    <div class="nav-icons">
+      <button class="nav-icon-btn" aria-label="Search">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
+      </button>
+      <button class="nav-icon-btn" aria-label="Bag">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>
+      </button>
+      <button class="hamburger" id="menuToggle" aria-label="Menu">
+        <svg id="menuIcon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+        <svg id="closeIcon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="display:none"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+      </button>
+    </div>
+  </div>
+  <div id="mobileMenu" class="mobile-menu">
+    <ul>
+      <li><a onclick="navigate('collections');closeMobile()" class="mobile-link">Collections</a></li>
+      <li><a onclick="navigate('film');closeMobile()" class="mobile-link">Film</a></li>
+      <li><a onclick="navigate('configurator');closeMobile()" class="mobile-link">Configurator</a></li>
+      <li><a onclick="navigate('stylist');closeMobile()" class="mobile-link">AI Stylist</a></li>
+      <li><a onclick="navigate('sustainability');closeMobile()" class="mobile-link">Sustainability</a></li>
+      <li><a onclick="navigate('careers');closeMobile()" class="mobile-link">Careers</a></li>
+      <li><a onclick="navigate('contact');closeMobile()" class="mobile-link">Contact</a></li>
+    </ul>
+  </div>
+</header>
+
+<!-- ═══════════════════════════════════════ HOME PAGE ═══════════════════════════════════════ -->
+<div id="page-home" class="page active">
+
+  <!-- HERO -->
+  <section class="hero">
+    <img src="https://images.unsplash.com/photo-1558769132-cb1aea458c5e?w=1536&q=80" alt="IZZY editorial" class="hero-img hero-img-mask" />
+    <div class="hero-corners">
+      <div class="corner corner-tl"></div>
+      <div class="corner corner-tr"></div>
+      <div class="corner corner-bl"></div>
+      <div class="corner corner-br"></div>
+      <div class="hero-scan"></div>
+    </div>
+    <div class="hero-content">
+      <div class="eyebrow" style="margin-bottom:20px;">Volume 04 / Fluid Chrome</div>
+      <h1 class="hero-title">
+        Dress the <span class="text-stroke">future</span><br/>
+        you're already<br/>becoming.
+      </h1>
+      <p class="hero-desc">IZZY is a digital atelier for the post-physical generation. Editorial drops, live customization, and an AI stylist that learns the silhouette of who you'll be.</p>
+      <div class="hero-btns">
+        <a onclick="navigate('collections')" class="btn-primary">
+          Explore Collections
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+        </a>
+        <a onclick="navigate('film')" class="btn-ghost">
+          <svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor"><polygon points="5 3 19 12 5 21 5 3"/></svg>
+          Watch Film
+        </a>
+      </div>
+    </div>
+    <div class="hero-stats">
+      <div class="hero-stat"><div class="hero-stat-n">04</div><div class="hero-stat-l">Drops live</div></div>
+      <div class="hero-stat"><div class="hero-stat-n">1.2k</div><div class="hero-stat-l">Vault members</div></div>
+      <div class="hero-stat"><div class="hero-stat-n">48h</div><div class="hero-stat-l">Until release</div></div>
+    </div>
+  </section>
+
+  <!-- TICKER -->
+  <div class="ticker-wrap">
+    <div class="ticker-inner">
+      <span class="ticker-item"><span class="ticker-dot"></span>DROP 04 — FLUID CHROME</span>
+      <span class="ticker-item"><span class="ticker-dot"></span>VAULT MEMBERS ONLY</span>
+      <span class="ticker-item"><span class="ticker-dot"></span>FREE SHIPPING WORLDWIDE</span>
+      <span class="ticker-item"><span class="ticker-dot"></span>AI STYLIST LIVE</span>
+      <span class="ticker-item"><span class="ticker-dot"></span>ARCHIVE 02 RESTOCK</span>
+      <span class="ticker-item"><span class="ticker-dot"></span>CARBON NEUTRAL ATELIER</span>
+      <span class="ticker-item"><span class="ticker-dot"></span>DROP 04 — FLUID CHROME</span>
+      <span class="ticker-item"><span class="ticker-dot"></span>VAULT MEMBERS ONLY</span>
+      <span class="ticker-item"><span class="ticker-dot"></span>FREE SHIPPING WORLDWIDE</span>
+      <span class="ticker-item"><span class="ticker-dot"></span>AI STYLIST LIVE</span>
+      <span class="ticker-item"><span class="ticker-dot"></span>ARCHIVE 02 RESTOCK</span>
+      <span class="ticker-item"><span class="ticker-dot"></span>CARBON NEUTRAL ATELIER</span>
+    </div>
+  </div>
+
+  <!-- FEATURED PRODUCTS -->
+  <section class="section" style="padding-top:96px;">
+    <div class="section-header">
+      <div>
+        <div class="eyebrow" style="margin-bottom:8px;">Featured</div>
+        <h2 class="section-title">Vault Pieces</h2>
+      </div>
+      <a onclick="navigate('collections')" class="section-link">View all →</a>
+    </div>
+    <div class="product-grid">
+      <article class="product-card">
+        <div class="product-img-wrap">
+          <img src="https://images.unsplash.com/photo-1551028719-00167b16eac5?w=600&q=80" alt="Chrome Bomber 04" loading="lazy" />
+          <div class="product-img-overlay"></div>
+          <span class="product-tag">Drop 04</span>
+        </div>
+        <div class="product-info">
+          <div><div class="product-name">Chrome Bomber 04</div><div class="product-sub">Outerwear / Vault</div></div>
+          <div style="text-align:right"><div class="product-price">€1,490</div><div class="product-cta">Add →</div></div>
+        </div>
+      </article>
+      <article class="product-card">
+        <div class="product-img-wrap">
+          <img src="https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=600&q=80" alt="Phantom Trainer" loading="lazy" />
+          <div class="product-img-overlay"></div>
+          <span class="product-tag">New</span>
+        </div>
+        <div class="product-info">
+          <div><div class="product-name">Phantom Trainer</div><div class="product-sub">Footwear / Atelier</div></div>
+          <div style="text-align:right"><div class="product-price">€890</div><div class="product-cta">Add →</div></div>
+        </div>
+      </article>
+      <article class="product-card">
+        <div class="product-img-wrap">
+          <img src="https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?w=600&q=80" alt="Signal Parka" loading="lazy" />
+          <div class="product-img-overlay"></div>
+          <span class="product-tag">Editorial</span>
+        </div>
+        <div class="product-info">
+          <div><div class="product-name">Signal Parka</div><div class="product-sub">Outerwear / Archive</div></div>
+          <div style="text-align:right"><div class="product-price">€2,250</div><div class="product-cta">Add →</div></div>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <!-- DROP / WAITLIST -->
+  <section class="section">
+    <div class="drop-box">
+      <div class="drop-inner">
+        <img src="https://images.unsplash.com/photo-1551028719-00167b16eac5?w=480&q=80" alt="Drop" class="drop-img" loading="lazy" />
+        <div class="drop-body">
+          <div class="eyebrow" style="margin-bottom:12px;">Drop 04 — Fluid Chrome</div>
+          <h3 style="font-size:24px;font-weight:700;margin-bottom:16px;">A 200-piece atelier release. Then gone.</h3>
+          <div style="display:flex;align-items:center;gap:16px;margin-bottom:24px;">
+            <div class="progress-track"><div class="progress-fill" style="width:78%"></div></div>
+            <span class="text-label">156 / 200 reserved</span>
+          </div>
+          <button onclick="openWaitlist()" class="btn-primary" style="font-size:11px;">Join Waitlist</button>
+        </div>
+      </div>
+      <div class="countdown" id="countdown">
+        <div class="count-unit"><div class="count-n" id="cd-d">02</div><div class="hairline-label" style="margin-top:8px;">D</div></div>
+        <div class="count-unit"><div class="count-n" id="cd-h">14</div><div class="hairline-label" style="margin-top:8px;">H</div></div>
+        <div class="count-unit"><div class="count-n" id="cd-m">37</div><div class="hairline-label" style="margin-top:8px;">M</div></div>
+        <div class="count-unit"><div class="count-n" id="cd-s">09</div><div class="hairline-label" style="margin-top:8px;">S</div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONFIGURATOR + AI TEASERS -->
+  <div class="feature-grid">
+    <a onclick="navigate('configurator')" class="feature-card">
+      <div class="feature-glow" style="background:radial-gradient(circle at 30% 30%, rgba(144,144,240,0.3), transparent 60%)"></div>
+      <div style="position:relative">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="color:var(--iris-hex);margin-bottom:24px;display:block"><path d="M12 3l1.912 5.813a2 2 0 001.272 1.272L21 12l-5.816 1.912a2 2 0 00-1.272 1.272L12 21l-1.912-5.816a2 2 0 00-1.272-1.272L3 12l5.816-1.912a2 2 0 001.272-1.272L12 3z"/></svg>
+        <div class="eyebrow" style="margin-bottom:12px;">Live Configurator</div>
+        <h3 style="font-size:32px;font-weight:700;margin-bottom:16px;line-height:1.1;">Build a piece that already knows you.</h3>
+        <p style="font-size:14px;color:rgba(255,255,255,.45);max-width:420px;line-height:1.7;margin-bottom:24px;">Swap materials, chromes, and silhouettes in real time. The configurator renders your piece live and reserves it to the atelier.</p>
+        <span style="display:inline-flex;align-items:center;gap:12px;font-size:11px;text-transform:uppercase;letter-spacing:.3em;color:var(--iris-hex);">Open Configurator →</span>
+      </div>
+    </a>
+    <a onclick="navigate('stylist')" class="feature-card">
+      <div class="feature-glow" style="background:radial-gradient(circle at 70% 70%, rgba(144,144,240,0.3), transparent 60%)"></div>
+      <div style="position:relative">
+        <div class="feature-live"><span class="feature-live-dot"></span><span class="feature-live-text">Live</span></div>
+        <div class="eyebrow" style="margin-bottom:12px;">AI Stylist</div>
+        <h3 style="font-size:32px;font-weight:700;margin-bottom:16px;line-height:1.1;">A concierge who has already seen your wardrobe.</h3>
+        <p style="font-size:14px;color:rgba(255,255,255,.45);max-width:420px;line-height:1.7;margin-bottom:24px;">Conversational. Personalized. Builds full looks from a single word — "rain", "ceremony", "underground".</p>
+        <span style="display:inline-flex;align-items:center;gap:12px;font-size:11px;text-transform:uppercase;letter-spacing:.3em;color:var(--iris-hex);">Talk to Stylist →</span>
+      </div>
+    </a>
+  </div>
+
+  <!-- MANIFESTO -->
+  <div class="manifesto">
+    <div>
+      <div class="manifesto-num">01</div>
+      <div class="hairline-label" style="margin-top:8px;">Philosophy</div>
+    </div>
+    <p style="font-size:20px;font-style:italic;color:rgba(255,255,255,.65);line-height:1.7;">
+      Fashion is not clothing. It is <strong style="font-style:normal;font-weight:700;color:#fff;">the language of the future</strong> — a signal from the version of yourself that exists ten years ahead, looking back, dressing you now.
+    </p>
+    <div class="manifesto-img">
+      <img src="https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?w=600&q=80" alt="Manifesto" loading="lazy" />
+    </div>
+  </div>
+
+</div><!-- /page-home -->
+
+<!-- ═══════════════════════════════════════ COLLECTIONS PAGE ═══════════════════════════════════════ -->
+<div id="page-collections" class="page">
+  <!-- HERO BANNER -->
+  <section class="page-hero" style="height:60vh;min-height:420px;">
+    <img src="https://images.unsplash.com/photo-1558769132-cb1aea458c5e?w=1536&q=80" alt="" class="page-hero-img" />
+    <div class="page-hero-grad"></div>
+    <div class="page-hero-content">
+      <div class="eyebrow" style="margin-bottom:12px;">Atelier Index</div>
+      <h1 style="font-size:56px;font-weight:700;line-height:1;">Collections</h1>
+      <p style="font-size:14px;color:rgba(255,255,255,.55);max-width:420px;margin-top:16px;line-height:1.7;">Editorial drops, vault pieces, archive restocks. Every silhouette engineered in-house, released in limited counts.</p>
+    </div>
+  </section>
+
+  <!-- FEATURED BANNERS -->
+  <div class="promo-blocks hairline-b">
+    <div class="promo-block">
+      <img src="https://images.unsplash.com/photo-1551028719-00167b16eac5?w=600&q=80" alt="Drop 04" loading="lazy" />
+      <div class="promo-block-overlay"></div>
+      <div class="promo-block-content">
+        <div class="promo-block-sub">Featured</div>
+        <div class="promo-block-title">Drop 04 — Fluid Chrome</div>
+        <div class="promo-block-cta">Shop now →</div>
+      </div>
+    </div>
+    <div class="promo-block">
+      <img src="https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=600&q=80" alt="Footwear" loading="lazy" />
+      <div class="promo-block-overlay"></div>
+      <div class="promo-block-content">
+        <div class="promo-block-sub">Featured</div>
+        <div class="promo-block-title">Footwear Atelier</div>
+        <div class="promo-block-cta">Shop now →</div>
+      </div>
+    </div>
+    <div class="promo-block">
+      <img src="https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?w=600&q=80" alt="Archive" loading="lazy" />
+      <div class="promo-block-overlay"></div>
+      <div class="promo-block-content">
+        <div class="promo-block-sub">Featured</div>
+        <div class="promo-block-title">Archive 02 — Restock</div>
+        <div class="promo-block-cta">Shop now →</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- FILTERS + GRID -->
+  <section style="padding:64px 24px 96px;">
+    <div class="filter-bar" id="filterBar">
+      <button class="filter-btn active" data-cat="All" onclick="filterCat(this,'All')">All</button>
+      <button class="filter-btn" data-cat="Outerwear" onclick="filterCat(this,'Outerwear')">Outerwear</button>
+      <button class="filter-btn" data-cat="Footwear" onclick="filterCat(this,'Footwear')">Footwear</button>
+      <button class="filter-btn" data-cat="Accessories" onclick="filterCat(this,'Accessories')">Accessories</button>
+      <button class="filter-btn" data-cat="Archive" onclick="filterCat(this,'Archive')">Archive</button>
+    </div>
+    <div class="product-grid" id="colGrid">
+      <!-- Filled by JS -->
+    </div>
+  </section>
+</div><!-- /page-collections -->
+
+<!-- ═══════════════════════════════════════ FILM PAGE ═══════════════════════════════════════ -->
+<div id="page-film" class="page">
+  <section class="film-hero">
+    <video id="filmVideo" poster="https://images.unsplash.com/photo-1485846234645-a62644f84728?w=1536&q=80"
+      src="https://cdn.coverr.co/videos/coverr-walking-down-a-neon-lit-corridor-3974/1080p.mp4"
+      autoplay muted loop playsinline class="film-video"></video>
+    <div class="film-grad"></div>
+    <div class="film-top-bar">
+      <span>IZZY Films / Vol. 04</span>
+      <span>Runtime — 02:47</span>
+    </div>
+    <div class="film-center">
+      <div class="eyebrow" style="margin-bottom:16px;">Campaign Film</div>
+      <h1 style="font-size:56px;font-weight:700;margin-bottom:24px;max-width:600px;line-height:1;">FLUID <span class="text-stroke">CHROME</span></h1>
+      <p style="font-size:15px;color:rgba(255,255,255,.6);max-width:420px;margin-bottom:40px;">A film about becoming someone who has already happened.</p>
+      <div class="film-controls" style="display:flex;align-items:center;gap:12px;">
+        <button id="playBtn" class="film-btn film-btn-primary" onclick="toggleFilm()">
+          <svg id="playIcon" width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><polygon points="5 3 19 12 5 21 5 3"/></svg>
+          <svg id="pauseIcon" width="18" height="18" viewBox="0 0 24 24" fill="currentColor" style="display:none"><rect x="6" y="4" width="4" height="16"/><rect x="14" y="4" width="4" height="16"/></svg>
+        </button>
+        <button id="muteBtn" class="film-btn film-btn-ghost" onclick="toggleMute()">
+          <svg id="muteIcon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><line x1="23" y1="9" x2="17" y2="15"/><line x1="17" y1="9" x2="23" y2="15"/></svg>
+          <svg id="volIcon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="display:none"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/></svg>
+        </button>
+      </div>
+      <div id="muteLabel" class="hairline-label" style="margin-top:32px;">Tap volume for ambient score</div>
+    </div>
+  </section>
+
+  <!-- CHAPTERS -->
+  <section class="section">
+    <div class="eyebrow" style="margin-bottom:12px;">The Film</div>
+    <h2 style="font-size:40px;font-weight:700;margin-bottom:64px;">Three acts. One silhouette.</h2>
+    <div style="display:flex;flex-direction:column;gap:1px;background:var(--border);">
+      <div style="display:grid;background:#0a0a0a;padding:32px 40px;" class="hairline-b">
+        <div class="eyebrow" style="margin-bottom:8px;">Act I</div>
+        <h3 style="font-size:24px;font-weight:700;margin-bottom:8px;">Before the drop</h3>
+        <p style="font-size:14px;color:rgba(255,255,255,.5);line-height:1.7;">The streets before the release. Quiet. Certain. A figure already wearing what hasn't arrived yet.</p>
+      </div>
+      <div style="display:grid;background:#0a0a0a;padding:32px 40px;" class="hairline-b">
+        <div class="eyebrow" style="margin-bottom:8px;">Act II</div>
+        <h3 style="font-size:24px;font-weight:700;margin-bottom:8px;">The atelier</h3>
+        <p style="font-size:14px;color:rgba(255,255,255,.5);line-height:1.7;">Liquid chrome coated by hand. The weight of a piece that will outlast every trend it ignores.</p>
+      </div>
+      <div style="display:grid;background:#0a0a0a;padding:32px 40px;">
+        <div class="eyebrow" style="margin-bottom:8px;">Act III</div>
+        <h3 style="font-size:24px;font-weight:700;margin-bottom:8px;">After midnight</h3>
+        <p style="font-size:14px;color:rgba(255,255,255,.5);line-height:1.7;">The piece is worn. The person wearing it is already someone else. The film ends before they arrive.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- STILLS -->
+  <div class="promo-blocks hairline-b">
+    <div class="promo-block" style="height:320px;">
+      <img src="https://images.unsplash.com/photo-1551028719-00167b16eac5?w=600&q=80" alt="Still 1" loading="lazy" />
+      <div class="promo-block-overlay"></div>
+      <div class="promo-block-content"><div class="promo-block-sub">Still 01</div><div class="promo-block-title">The Atelier</div></div>
+    </div>
+    <div class="promo-block" style="height:320px;">
+      <img src="https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?w=600&q=80" alt="Still 2" loading="lazy" />
+      <div class="promo-block-overlay"></div>
+      <div class="promo-block-content"><div class="promo-block-sub">Still 02</div><div class="promo-block-title">The Look</div></div>
+    </div>
+    <div class="promo-block" style="height:320px;">
+      <img src="https://images.unsplash.com/photo-1558769132-cb1aea458c5e?w=600&q=80" alt="Still 3" loading="lazy" />
+      <div class="promo-block-overlay"></div>
+      <div class="promo-block-content"><div class="promo-block-sub">Still 03</div><div class="promo-block-title">The City</div></div>
+    </div>
+  </div>
+</div><!-- /page-film -->
+
+<!-- ═══════════════════════════════════════ CONFIGURATOR PAGE ═══════════════════════════════════════ -->
+<div id="page-configurator" class="page">
+  <!-- INTRO -->
+  <section style="padding:80px 24px 48px;border-bottom:.5px solid var(--border);">
+    <div style="max-width:800px;">
+      <div class="eyebrow" style="margin-bottom:12px;">Atelier / Live Build</div>
+      <h1 style="font-size:56px;font-weight:700;margin-bottom:24px;line-height:1;">Build it. Then own it.</h1>
+      <p style="font-size:16px;color:rgba(255,255,255,.55);max-width:640px;line-height:1.7;">The configurator is your direct line into the atelier. Change material, color, and silhouette in real time — the AI suggests pairings as you go, and your piece is reserved the moment you confirm.</p>
+    </div>
+    <div style="display:grid;gap:1px;background:var(--border);margin-top:48px;border:.5px solid var(--border);" class="feature-grid">
+      <div style="background:#0a0a0a;padding:28px;">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="color:var(--iris-hex);margin-bottom:16px;display:block"><path d="M12 3l1.912 5.813a2 2 0 001.272 1.272L21 12l-5.816 1.912a2 2 0 00-1.272 1.272L12 21l-1.912-5.816a2 2 0 00-1.272-1.272L3 12l5.816-1.912a2 2 0 001.272-1.272L12 3z"/></svg>
+        <div style="font-weight:500;margin-bottom:6px;">Real-time render</div>
+        <p style="font-size:12px;color:rgba(255,255,255,.45);line-height:1.6;">Every change updates the preview instantly. No reloads, no waiting.</p>
+      </div>
+      <div style="background:#0a0a0a;padding:28px;">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="color:var(--iris-hex);margin-bottom:16px;display:block"><path d="M12 3l1.912 5.813a2 2 0 001.272 1.272L21 12l-5.816 1.912a2 2 0 00-1.272 1.272L12 21l-1.912-5.816a2 2 0 00-1.272-1.272L3 12l5.816-1.912a2 2 0 001.272-1.272L12 3z"/></svg>
+        <div style="font-weight:500;margin-bottom:6px;">AI pairing tips</div>
+        <p style="font-size:12px;color:rgba(255,255,255,.45);line-height:1.6;">The stylist suggests complementary materials, sizes, and styling on the fly.</p>
+      </div>
+      <div style="background:#0a0a0a;padding:28px;">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="color:var(--iris-hex);margin-bottom:16px;display:block"><path d="M12 3l1.912 5.813a2 2 0 001.272 1.272L21 12l-5.816 1.912a2 2 0 00-1.272 1.272L12 21l-1.912-5.816a2 2 0 00-1.272-1.272L3 12l5.816-1.912a2 2 0 001.272-1.272L12 3z"/></svg>
+        <div style="font-weight:500;margin-bottom:6px;">Atelier-made</div>
+        <p style="font-size:12px;color:rgba(255,255,255,.45);line-height:1.6;">Your spec is hand-built in Milan or Tokyo. 4–6 weeks from confirmation.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONFIGURATOR UI -->
+  <div class="config-layout hairline">
+    <!-- PREVIEW -->
+    <div class="config-preview" style="background:#0a0a0a;border-right:.5px solid var(--border);">
+      <div class="config-canvas">
+        <div class="config-silhouette" id="configSilhouette" style="background:#0a0a0a;">
+          <div>
+            <div class="config-label" id="configPreviewLabel">Chrome Bomber 04</div>
+            <div class="config-label" id="configPreviewSub" style="margin-top:4px;">Void Black / Tech Shell</div>
+          </div>
+        </div>
+        <div style="position:absolute;bottom:24px;left:0;right:0;text-align:center;">
+          <div class="hairline-label">Live Preview</div>
+        </div>
+      </div>
+    </div>
+    <!-- PANEL -->
+    <div class="config-panel">
+      <!-- Color -->
+      <div class="config-option-group">
+        <div class="config-group-title">Color</div>
+        <div class="config-swatches" id="colorSwatches">
+          <div class="swatch active" data-id="void" data-name="Void Black" style="background:#0a0a0a;border:.5px solid rgba(255,255,255,.2);" onclick="selectColor(this)"></div>
+          <div class="swatch" data-id="iris" data-name="Iris Chrome" style="background:#a0a0ff;" onclick="selectColor(this)"></div>
+          <div class="swatch" data-id="bone" data-name="Bone White" style="background:#e8e4dd;" onclick="selectColor(this)"></div>
+          <div class="swatch" data-id="rust" data-name="Oxide Rust" style="background:#7a3a2a;" onclick="selectColor(this)"></div>
+          <div class="swatch" data-id="moss" data-name="Atelier Moss" style="background:#3a5040;" onclick="selectColor(this)"></div>
+        </div>
+        <div id="colorName" style="font-size:11px;color:rgba(255,255,255,.4);margin-top:8px;">Void Black</div>
+      </div>
+      <!-- Material -->
+      <div class="config-option-group">
+        <div class="config-group-title">Material</div>
+        <div class="config-mat-list" id="matList">
+          <div class="mat-item active" data-id="shell" data-price="0" onclick="selectMat(this)">
+            <div><div class="mat-name">Tech Shell</div><div class="mat-desc" style="font-size:10px;color:rgba(255,255,255,.4);margin-top:2px;">Ripstop / matte</div></div>
+            <div class="mat-price">Included</div>
+          </div>
+          <div class="mat-item" data-id="leather" data-price="320" onclick="selectMat(this)">
+            <div><div class="mat-name">Vegetal Leather</div><div class="mat-desc" style="font-size:10px;color:rgba(255,255,255,.4);margin-top:2px;">Plant-tanned</div></div>
+            <div class="mat-price">+€320</div>
+          </div>
+          <div class="mat-item" data-id="chrome" data-price="480" onclick="selectMat(this)">
+            <div><div class="mat-name">Liquid Chrome</div><div class="mat-desc" style="font-size:10px;color:rgba(255,255,255,.4);margin-top:2px;">Mirror coated</div></div>
+            <div class="mat-price">+€480</div>
+          </div>
+          <div class="mat-item" data-id="wool" data-price="180" onclick="selectMat(this)">
+            <div><div class="mat-name">Recycled Wool</div><div class="mat-desc" style="font-size:10px;color:rgba(255,255,255,.4);margin-top:2px;">Italian mill</div></div>
+            <div class="mat-price">+€180</div>
+          </div>
+        </div>
+      </div>
+      <!-- Style -->
+      <div class="config-option-group">
+        <div class="config-group-title">Silhouette</div>
+        <div class="config-style-row" id="styleRow">
+          <div class="style-item active" data-id="bomber" onclick="selectStyle(this)">Bomber</div>
+          <div class="style-item" data-id="trench" onclick="selectStyle(this)">Trench</div>
+          <div class="style-item" data-id="parka" onclick="selectStyle(this)">Parka</div>
+          <div class="style-item" data-id="shell" onclick="selectStyle(this)">Shell</div>
+        </div>
+      </div>
+      <!-- Size -->
+      <div class="config-option-group">
+        <div class="config-group-title">Size</div>
+        <div class="size-row" id="sizeRow">
+          <div class="size-btn" onclick="selectSize(this)">XS</div>
+          <div class="size-btn" onclick="selectSize(this)">S</div>
+          <div class="size-btn active" onclick="selectSize(this)">M</div>
+          <div class="size-btn" onclick="selectSize(this)">L</div>
+          <div class="size-btn" onclick="selectSize(this)">XL</div>
+          <div class="size-btn" onclick="selectSize(this)">XXL</div>
+        </div>
+      </div>
+      <!-- AI Tip -->
+      <div class="config-ai-tip" id="configTip">
+        Void Black on Tech Shell — a calm, considered silhouette. Pair with monochrome basics.
+      </div>
+      <!-- Price + CTA -->
+      <div class="config-price-row">
+        <div>
+          <div class="config-price" id="configPrice">€980</div>
+          <div class="config-price-sub">Base + materials</div>
+        </div>
+        <button onclick="showToast('Piece reserved','Your spec has been sent to the atelier.')" class="btn-primary" style="font-size:11px;">Reserve Piece</button>
+      </div>
+    </div>
+  </div>
+</div><!-- /page-configurator -->
+
+<!-- ═══════════════════════════════════════ AI STYLIST PAGE ═══════════════════════════════════════ -->
+<div id="page-stylist" class="page">
+  <div class="stylist-layout" style="height:calc(100vh - 64px);">
+    <!-- SIDEBAR -->
+    <div class="stylist-sidebar" style="border-right:.5px solid var(--border);padding:32px;background:#0a0a0a;">
+      <div class="eyebrow" style="margin-bottom:16px;">AI Stylist</div>
+      <div style="font-size:24px;font-weight:700;margin-bottom:12px;">IZZY Concierge</div>
+      <p style="font-size:13px;color:rgba(255,255,255,.45);line-height:1.7;margin-bottom:24px;">Conversational. Personalized. Builds full looks from a single word.</p>
+      <div style="border-top:.5px solid var(--border);padding-top:24px;">
+        <div class="hairline-label" style="margin-bottom:12px;">Current Vault</div>
+        <div style="display:flex;flex-direction:column;gap:8px;">
+          <div style="display:flex;align-items:center;gap:10px;padding:10px;border:.5px solid var(--border);background:var(--bg);">
+            <img src="https://images.unsplash.com/photo-1551028719-00167b16eac5?w=80&q=80" style="width:40px;height:40px;object-fit:cover;opacity:.8;" alt="Chrome Bomber" />
+            <div><div style="font-size:12px;font-weight:500;">Chrome Bomber 04</div><div style="font-size:10px;color:rgba(255,255,255,.35);margin-top:2px;">€1,490</div></div>
+          </div>
+          <div style="display:flex;align-items:center;gap:10px;padding:10px;border:.5px solid var(--border);background:var(--bg);">
+            <img src="https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=80&q=80" style="width:40px;height:40px;object-fit:cover;opacity:.8;" alt="Phantom Trainer" />
+            <div><div style="font-size:12px;font-weight:500;">Phantom Trainer</div><div style="font-size:10px;color:rgba(255,255,255,.35);margin-top:2px;">€890</div></div>
+          </div>
+          <div style="display:flex;align-items:center;gap:10px;padding:10px;border:.5px solid var(--border);background:var(--bg);">
+            <img src="https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?w=80&q=80" style="width:40px;height:40px;object-fit:cover;opacity:.8;" alt="Signal Parka" />
+            <div><div style="font-size:12px;font-weight:500;">Signal Parka</div><div style="font-size:10px;color:rgba(255,255,255,.35);margin-top:2px;">€2,250</div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <!-- CHAT -->
+    <div class="stylist-chat">
+      <div class="chat-messages" id="chatMessages">
+        <div class="msg-ai">
+          <div class="msg-bubble-ai">Welcome. I'm your IZZY stylist. Tell me a feeling, a place, or a piece — I'll build a look around it.</div>
+        </div>
+      </div>
+      <div class="chat-input-area">
+        <div class="chat-prompts">
+          <button class="prompt-chip" onclick="sendChat('Build me a rainy-day look')">Build me a rainy-day look</button>
+          <button class="prompt-chip" onclick="sendChat('What goes with the Chrome Bomber?')">What goes with the Chrome Bomber?</button>
+          <button class="prompt-chip" onclick="sendChat('Style me for an underground gallery opening')">Gallery opening</button>
+          <button class="prompt-chip" onclick="sendChat('I want softer silhouettes this season')">Softer silhouettes</button>
+        </div>
+        <div class="chat-form">
+          <input class="chat-input" id="chatInput" type="text" placeholder="Tell me a feeling, a place, or a piece..." onkeydown="if(event.key==='Enter')sendChatInput()" />
+          <button class="chat-send" onclick="sendChatInput()">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div><!-- /page-stylist -->
+
+<!-- ═══════════════════════════════════════ SUSTAINABILITY PAGE ═══════════════════════════════════════ -->
+<div id="page-sustainability" class="page">
+  <!-- HERO -->
+  <section class="page-hero" style="height:70vh;min-height:480px;">
+    <img src="https://images.unsplash.com/photo-1523381294911-8d3cead13475?w=1200&q=80" alt="" class="page-hero-img" />
+    <div class="page-hero-grad"></div>
+    <div class="page-hero-content" style="max-width:760px;">
+      <div class="eyebrow" style="margin-bottom:12px;">Atelier Report</div>
+      <h1 style="font-size:56px;font-weight:700;margin-bottom:24px;line-height:1;">Built to last decades, <span class="text-stroke">not seasons</span>.</h1>
+      <p style="font-size:16px;color:rgba(255,255,255,.6);max-width:480px;line-height:1.7;">We publish our footprint each year. We refuse to make anything we couldn't repair, resell, or recycle ten years from now.</p>
+    </div>
+  </section>
+
+  <!-- STATS -->
+  <div class="stats-grid">
+    <div class="stat-card"><div class="stat-n" id="stat0">0%</div><div class="stat-label">recycled / regenerative fibers</div></div>
+    <div class="stat-card"><div class="stat-n" id="stat1">0%</div><div class="stat-label">lower water use vs industry avg</div></div>
+    <div class="stat-card"><div class="stat-n" id="stat2">0%</div><div class="stat-label">carbon-neutral logistics</div></div>
+    <div class="stat-card"><div class="stat-n" id="stat3">0</div><div class="stat-label">tons of leather from new livestock</div></div>
+  </div>
+
+  <!-- MISSION -->
+  <div class="two-col">
+    <div>
+      <div class="eyebrow" style="margin-bottom:12px;">Mission</div>
+      <h2 style="font-size:40px;font-weight:700;margin-bottom:24px;">Less, but built honestly.</h2>
+      <p style="font-size:16px;color:rgba(255,255,255,.55);line-height:1.7;margin-bottom:16px;">Every piece is designed for repair and resale. We disclose our materials, our mills, and our miles. We produce in limited runs and refuse the seasonal calendar.</p>
+      <p style="font-size:16px;color:rgba(255,255,255,.55);line-height:1.7;">Our atelier in Milan and Tokyo runs on renewable energy. Patterns are cut for maximum yield, and offcuts feed our archive line.</p>
+    </div>
+    <div style="position:relative;height:400px;overflow:hidden;border:.5px solid var(--border);">
+      <img src="https://images.unsplash.com/photo-1523381294911-8d3cead13475?w=800&q=80" alt="Sustainability" style="width:100%;height:100%;object-fit:cover;filter:brightness(.7);" loading="lazy" />
+    </div>
+  </div>
+
+  <!-- PRINCIPLES -->
+  <section class="section" style="border-bottom:none;">
+    <div class="eyebrow" style="margin-bottom:12px;">Principles</div>
+    <h2 style="font-size:40px;font-weight:700;margin-bottom:48px;">How we operate.</h2>
+    <div style="display:flex;flex-direction:column;gap:1px;background:var(--border);border:.5px solid var(--border);">
+      <div style="background:#0a0a0a;padding:28px 32px;" class="hairline-b">
+        <div class="eyebrow" style="margin-bottom:8px;">01 — Materials</div>
+        <p style="font-size:14px;color:rgba(255,255,255,.55);line-height:1.7;">All new fabrics are GOTS or bluesign certified. Plant-tanned leather from two mills in Italy and Portugal. No virgin synthetics in any structural layer.</p>
+      </div>
+      <div style="background:#0a0a0a;padding:28px 32px;" class="hairline-b">
+        <div class="eyebrow" style="margin-bottom:8px;">02 — Production</div>
+        <p style="font-size:14px;color:rgba(255,255,255,.55);line-height:1.7;">Made-to-order and limited-batch only. No seasonal overproduction. Every production run is capped at 200 units.</p>
+      </div>
+      <div style="background:#0a0a0a;padding:28px 32px;">
+        <div class="eyebrow" style="margin-bottom:8px;">03 — End of life</div>
+        <p style="font-size:14px;color:rgba(255,255,255,.55);line-height:1.7;">Every piece comes with a QR repair kit and a resale voucher. When the garment is returned at end of life, we recycle or donate 100%.</p>
+      </div>
+    </div>
+  </section>
+</div><!-- /page-sustainability -->
+
+<!-- ═══════════════════════════════════════ CAREERS PAGE ═══════════════════════════════════════ -->
+<div id="page-careers" class="page">
+  <!-- HERO -->
+  <section style="position:relative;padding:96px 24px 80px;overflow:hidden;">
+    <img src="https://images.unsplash.com/photo-1558769132-cb1aea458c5e?w=1200&q=80" alt="" style="position:absolute;right:0;top:0;height:100%;width:50%;object-fit:cover;opacity:.3;-webkit-mask-image:linear-gradient(to left, black, transparent);mask-image:linear-gradient(to left, black, transparent);" />
+    <div style="position:relative;max-width:760px;">
+      <div class="eyebrow" style="margin-bottom:12px;">Atelier / Open Roles</div>
+      <h1 style="font-size:56px;font-weight:700;margin-bottom:24px;line-height:1;">Build the next decade of fashion.</h1>
+      <p style="font-size:16px;color:rgba(255,255,255,.55);line-height:1.7;">IZZY is a small atelier with a wide horizon. We hire people who design, code, sew, film, and ship — and who treat clothing as a serious creative medium.</p>
+    </div>
+  </section>
+
+  <!-- CULTURE CARDS -->
+  <div class="culture-grid hairline" style="border-bottom:.5px solid var(--border);">
+    <div class="culture-card">
+      <div class="culture-card-img"><img src="https://images.unsplash.com/photo-1551028719-00167b16eac5?w=600&q=80" alt="Maker-first" loading="lazy" /></div>
+      <div class="culture-card-body"><div class="culture-card-title">Maker-first</div><div class="culture-card-desc">Designers and engineers sit beside pattern makers. Every team ships something physical or visual every quarter.</div></div>
+    </div>
+    <div class="culture-card">
+      <div class="culture-card-img"><img src="https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?w=600&q=80" alt="Carbon honest" loading="lazy" /></div>
+      <div class="culture-card-body"><div class="culture-card-title">Carbon honest</div><div class="culture-card-desc">We measure, publish, and reduce. No greenwashing — atelier metrics public yearly.</div></div>
+    </div>
+    <div class="culture-card">
+      <div class="culture-card-img"><img src="https://images.unsplash.com/photo-1558769132-cb1aea458c5e?w=600&q=80" alt="Slow, then fast" loading="lazy" /></div>
+      <div class="culture-card-body"><div class="culture-card-title">Slow, then fast</div><div class="culture-card-desc">Concepts take seasons. Drops sell in minutes. The team is built for both rhythms.</div></div>
+    </div>
+  </div>
+
+  <!-- ROLES -->
+  <section style="padding:80px 24px 96px;">
+    <div class="eyebrow" style="margin-bottom:12px;">Open Positions</div>
+    <h2 style="font-size:32px;font-weight:700;margin-bottom:40px;">We're hiring across six teams.</h2>
+    <div class="roles-list">
+      <div class="role-row"><div><div class="role-title">Senior Pattern Maker</div><div class="role-meta">Atelier / Milan / Full-time</div></div><button onclick="openApply('Senior Pattern Maker')" class="apply-btn">Apply Now</button></div>
+      <div class="role-row"><div><div class="role-title">Creative Director — Drops</div><div class="role-meta">Design / Tokyo / Full-time</div></div><button onclick="openApply('Creative Director — Drops')" class="apply-btn">Apply Now</button></div>
+      <div class="role-row"><div><div class="role-title">AI Stylist Engineer</div><div class="role-meta">Engineering / Remote / Full-time</div></div><button onclick="openApply('AI Stylist Engineer')" class="apply-btn">Apply Now</button></div>
+      <div class="role-row"><div><div class="role-title">Film & Editorial Producer</div><div class="role-meta">Brand / Paris / Contract</div></div><button onclick="openApply('Film & Editorial Producer')" class="apply-btn">Apply Now</button></div>
+      <div class="role-row"><div><div class="role-title">Sustainability Lead</div><div class="role-meta">Operations / Milan / Full-time</div></div><button onclick="openApply('Sustainability Lead')" class="apply-btn">Apply Now</button></div>
+      <div class="role-row"><div><div class="role-title">Customer Concierge</div><div class="role-meta">Service / Remote / Part-time</div></div><button onclick="openApply('Customer Concierge')" class="apply-btn">Apply Now</button></div>
+    </div>
+  </section>
+</div><!-- /page-careers -->
+
+<!-- ═══════════════════════════════════════ CONTACT PAGE ═══════════════════════════════════════ -->
+<div id="page-contact" class="page">
+  <section style="padding:80px 24px 64px;border-bottom:.5px solid var(--border);">
+    <div class="eyebrow" style="margin-bottom:12px;">Atelier Direct Line</div>
+    <h1 style="font-size:56px;font-weight:700;">Reach the house.</h1>
+    <p style="font-size:16px;color:rgba(255,255,255,.55);max-width:480px;margin-top:20px;line-height:1.7;">Press, partnerships, commissions, or simply a question about a piece. The atelier reads everything.</p>
+  </section>
+
+  <div class="contact-grid hairline" style="border-bottom:.5px solid var(--border);">
+    <!-- FORM -->
+    <div class="contact-form-wrap">
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-bottom:16px;">
+        <div><label class="field-label">Name</label><input class="field-input" type="text" id="cName" /></div>
+        <div><label class="field-label">Email</label><input class="field-input" type="email" id="cEmail" /></div>
+      </div>
+      <div style="margin-bottom:16px;"><label class="field-label">Subject</label><input class="field-input" type="text" id="cSubject" /></div>
+      <div style="margin-bottom:20px;"><label class="field-label">Message</label><textarea class="field-input field-textarea" rows="7" id="cMsg"></textarea></div>
+      <button onclick="submitContact()" class="btn-primary" style="font-size:11px;">
+        Send Message
+        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>
+      </button>
+    </div>
+    <!-- SIDEBAR -->
+    <div class="contact-sidebar">
+      <div class="contact-block">
+        <div class="contact-block-title">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+          Email
+        </div>
+        <p><a href="mailto:atelier@izzy.fashion">atelier@izzy.fashion</a><br/><a href="mailto:press@izzy.fashion">press@izzy.fashion</a></p>
+      </div>
+      <div class="contact-block">
+        <div class="contact-block-title">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+          Atelier
+        </div>
+        <p>Via dei Telai 12<br/>20121 Milan, Italy<br/>Showroom by appointment</p>
+      </div>
+      <div>
+        <div class="contact-block-title">FAQ</div>
+        <div id="faqList">
+          <div class="faq-item">
+            <button class="faq-q" onclick="toggleFaq(0)">How long are atelier commissions? <span>+</span></button>
+            <div class="faq-a" id="faq-0">Most custom builds ship 4–6 weeks from confirmation. Editorial pieces 8 weeks.</div>
+          </div>
+          <div class="faq-item">
+            <button class="faq-q" onclick="toggleFaq(1)">Do you ship worldwide? <span>+</span></button>
+            <div class="faq-a" id="faq-1">Yes — every order ships carbon-neutral via our atelier logistics partners.</div>
+          </div>
+          <div class="faq-item">
+            <button class="faq-q" onclick="toggleFaq(2)">Can I return a vault piece? <span>+</span></button>
+            <div class="faq-a" id="faq-2">Vault pieces are made on order and final. Sized-stock pieces accept 14-day returns.</div>
+          </div>
+          <div class="faq-item">
+            <button class="faq-q" onclick="toggleFaq(3)">Press / partnerships? <span>+</span></button>
+            <div class="faq-a" id="faq-3">Email press@izzy.atelier — please attach context, expected reach, and references.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div><!-- /page-contact -->
+
+<!-- ═══════════════════════════════════════ FOOTER (on all pages) ═══════════════════════════════════════ -->
+<footer>
+  <div class="footer-grid">
+    <div>
+      <div class="footer-logo">IZZY</div>
+      <p class="footer-desc">Digital luxury universe. Streetwear engineered for the version of you that exists ten years ahead.</p>
+    </div>
+    <div>
+      <div class="footer-col-title">Explore</div>
+      <ul class="footer-col-links">
+        <li><a onclick="navigate('collections')" class="footer-col-link">Collections</a></li>
+        <li><a onclick="navigate('film')" class="footer-col-link">Film</a></li>
+        <li><a onclick="navigate('configurator')" class="footer-col-link">Configurator</a></li>
+        <li><a onclick="navigate('stylist')" class="footer-col-link">AI Stylist</a></li>
+      </ul>
+    </div>
+    <div>
+      <div class="footer-col-title">House</div>
+      <ul class="footer-col-links">
+        <li><a onclick="navigate('sustainability')" class="footer-col-link">Sustainability</a></li>
+        <li><a onclick="navigate('careers')" class="footer-col-link">Careers</a></li>
+        <li><a onclick="navigate('contact')" class="footer-col-link">Contact</a></li>
+      </ul>
+    </div>
+    <div class="footer-signal">
+      <div class="footer-col-title">Signal</div>
+      <p>Whispered drops. Zero noise.</p>
+      <div class="footer-email-row">
+        <input type="email" placeholder="your@email" class="footer-email-input" id="footerEmail" />
+        <button class="footer-email-btn" onclick="footerSignup()">Join</button>
+      </div>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <span class="footer-copy">© <span id="yr"></span> IZZY Atelier — All rights reserved</span>
+    <div class="footer-socials">
+      <a href="#" class="footer-social">Instagram</a>
+      <a href="#" class="footer-social">TikTok</a>
+      <a href="#" class="footer-social">Discord</a>
+    </div>
+  </div>
+</footer>
+
+<!-- WAITLIST MODAL -->
+<div id="waitlistModal" class="modal-overlay hidden">
+  <div class="modal-box">
+    <button onclick="closeWaitlist()" class="modal-close" aria-label="Close">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+    </button>
+    <div id="waitlistForm">
+      <div class="eyebrow" style="margin-bottom:8px;">Waitlist Access</div>
+      <h3 style="font-size:24px;font-weight:700;margin-bottom:8px;">DROP 04 — FLUID CHROME</h3>
+      <p style="font-size:12px;color:rgba(255,255,255,.45);margin-bottom:28px;line-height:1.7;">Submit to the vault. Members receive a private signal 24h before public release.</p>
+      <label class="modal-field"><span class="modal-field-label">Name</span><input class="modal-input" id="wName" type="text" /></label>
+      <label class="modal-field"><span class="modal-field-label">Email</span><input class="modal-input" id="wEmail" type="email" /></label>
+      <label class="modal-field"><span class="modal-field-label">Phone</span><input class="modal-input" id="wPhone" type="tel" /></label>
+      <div id="waitlistError" class="modal-error" style="display:none;"></div>
+      <button onclick="submitWaitlist()" class="btn-primary" style="width:100%;margin-top:12px;justify-content:center;">Reserve Slot</button>
+    </div>
+    <div id="waitlistSuccess" class="modal-success" style="display:none;">
+      <div class="success-circle">
+        <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg>
+      </div>
+      <div class="eyebrow" style="margin-bottom:8px;">Confirmed</div>
+      <h3 style="font-size:24px;font-weight:700;margin-bottom:8px;">You're on the list</h3>
+      <p style="font-size:12px;color:rgba(255,255,255,.5);line-height:1.7;margin-bottom:24px;">A private dispatch will reach <span class="eyebrow" id="confirmedEmail" style="letter-spacing:.1em;font-size:12px;"></span> before doors open.</p>
+      <button onclick="closeWaitlist()" style="font-size:10px;text-transform:uppercase;letter-spacing:.3em;color:rgba(255,255,255,.4);transition:color .2s;">Close — keep watching</button>
+    </div>
+  </div>
+</div>
+
+<!-- APPLY MODAL -->
+<div id="applyModal" class="modal-overlay hidden">
+  <div class="modal-box">
+    <button onclick="closeApply()" class="modal-close" aria-label="Close">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+    </button>
+    <div class="eyebrow" style="margin-bottom:8px;">Apply</div>
+    <h3 style="font-size:20px;font-weight:700;margin-bottom:16px;" id="applyRoleTitle"></h3>
+    <div class="apply-form">
+      <div class="two-col-form">
+        <div><label class="field-label">Name</label><input class="field-input" id="aName" type="text" /></div>
+        <div><label class="field-label">Email</label><input class="field-input" id="aEmail" type="email" /></div>
+      </div>
+      <div><label class="field-label">Portfolio / Link</label><input class="field-input" id="aLink" type="url" placeholder="https://" /></div>
+      <button onclick="submitApply()" class="btn-primary" style="justify-content:center;">Submit Application</button>
+    </div>
+  </div>
+</div>
+
+<!-- TOAST -->
+<div id="toast" class="toast">
+  <div class="toast-title" id="toastTitle"></div>
+  <div class="toast-desc" id="toastDesc"></div>
+</div>
+
+<script>
+// ─── NAVIGATION ───
+function navigate(page) {
+  document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+  document.getElementById('page-' + page).classList.add('active');
+  document.querySelectorAll('.nav-link').forEach(l => {
+    l.classList.toggle('active', l.dataset.page === page);
+  });
+  window.scrollTo(0, 0);
+  if (page === 'sustainability') startCounters();
+}
+
+// Mobile menu
+document.getElementById('menuToggle').addEventListener('click', function() {
+  const m = document.getElementById('mobileMenu');
+  const isOpen = m.classList.toggle('open');
+  document.getElementById('menuIcon').style.display = isOpen ? 'none' : 'block';
+  document.getElementById('closeIcon').style.display = isOpen ? 'block' : 'none';
+});
+function closeMobile() {
+  document.getElementById('mobileMenu').classList.remove('open');
+  document.getElementById('menuIcon').style.display = 'block';
+  document.getElementById('closeIcon').style.display = 'none';
+}
+
+// ─── FOOTER ───
+document.getElementById('yr').textContent = new Date().getFullYear();
+function footerSignup() {
+  const e = document.getElementById('footerEmail').value;
+  if (!e.includes('@')) return;
+  document.getElementById('footerEmail').value = '';
+  showToast('Subscribed', 'You\'ll receive whispered drops first.');
+}
+
+// ─── COUNTDOWN ───
+const target = Date.now() + (2*86400 + 14*3600 + 37*60 + 9) * 1000;
+function updateCountdown() {
+  const diff = Math.max(0, target - Date.now());
+  const d = Math.floor(diff / 86400000).toString().padStart(2,'0');
+  const h = Math.floor((diff % 86400000) / 3600000).toString().padStart(2,'0');
+  const m = Math.floor((diff % 3600000) / 60000).toString().padStart(2,'0');
+  const s = Math.floor((diff % 60000) / 1000).toString().padStart(2,'0');
+  document.getElementById('cd-d').textContent = d;
+  document.getElementById('cd-h').textContent = h;
+  document.getElementById('cd-m').textContent = m;
+  document.getElementById('cd-s').textContent = s;
+}
+setInterval(updateCountdown, 1000);
+updateCountdown();
+
+// ─── WAITLIST MODAL ───
+function openWaitlist() { document.getElementById('waitlistModal').classList.remove('hidden'); }
+function closeWaitlist() {
+  document.getElementById('waitlistModal').classList.add('hidden');
+  document.getElementById('waitlistForm').style.display = 'block';
+  document.getElementById('waitlistSuccess').style.display = 'none';
+  document.getElementById('wName').value = '';
+  document.getElementById('wEmail').value = '';
+  document.getElementById('wPhone').value = '';
+  document.getElementById('waitlistError').style.display = 'none';
+}
+function submitWaitlist() {
+  const name = document.getElementById('wName').value.trim();
+  const email = document.getElementById('wEmail').value.trim();
+  const phone = document.getElementById('wPhone').value.trim();
+  const err = document.getElementById('waitlistError');
+  if (!name) { err.textContent = 'Name required'; err.style.display='block'; return; }
+  if (!email.includes('@')) { err.textContent = 'Valid email required'; err.style.display='block'; return; }
+  if (!phone || phone.length < 5) { err.textContent = 'Phone required'; err.style.display='block'; return; }
+  document.getElementById('confirmedEmail').textContent = email;
+  document.getElementById('waitlistForm').style.display = 'none';
+  document.getElementById('waitlistSuccess').style.display = 'block';
+}
+
+// ─── APPLY MODAL ───
+function openApply(role) {
+  document.getElementById('applyRoleTitle').textContent = role;
+  document.getElementById('applyModal').classList.remove('hidden');
+}
+function closeApply() { document.getElementById('applyModal').classList.add('hidden'); }
+function submitApply() {
+  const name = document.getElementById('aName').value.trim();
+  const email = document.getElementById('aEmail').value.trim();
+  if (!name || !email.includes('@')) { showToast('Error', 'Please fill name and email.'); return; }
+  closeApply();
+  showToast('Application sent', 'The atelier will be in touch within 5 business days.');
+}
+
+// ─── COLLECTIONS ───
+const PRODUCTS = [
+  { name:'Chrome Bomber 04', cat:'Outerwear', price:'€1,490', img:'https://images.unsplash.com/photo-1551028719-00167b16eac5?w=600&q=80', tag:'Vault' },
+  { name:'Phantom Trainer Mid', cat:'Footwear', price:'€890', img:'https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=600&q=80', tag:'New' },
+  { name:'Signal Parka', cat:'Outerwear', price:'€2,250', img:'https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?w=600&q=80', tag:'Editorial' },
+  { name:'Iris Trench', cat:'Outerwear', price:'€1,890', img:'https://images.unsplash.com/photo-1558769132-cb1aea458c5e?w=600&q=80', tag:'Drop 04' },
+  { name:'Vault Runner Low', cat:'Footwear', price:'€720', img:'https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=600&q=80', tag:'Restock' },
+  { name:'Hooded Shell 02', cat:'Outerwear', price:'€1,250', img:'https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?w=600&q=80', tag:'Archive' },
+  { name:'Liquid Bomber', cat:'Outerwear', price:'€1,580', img:'https://images.unsplash.com/photo-1551028719-00167b16eac5?w=600&q=80', tag:'New' },
+  { name:'Atelier Tote', cat:'Accessories', price:'€460', img:'https://images.unsplash.com/photo-1558769132-cb1aea458c5e?w=600&q=80', tag:'—' },
+  { name:'Cinder Sneaker', cat:'Footwear', price:'€940', img:'https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=600&q=80', tag:'Vault' },
+];
+function renderProducts(items) {
+  const g = document.getElementById('colGrid');
+  g.innerHTML = items.map(p => `
+    <article class="product-card">
+      <div class="product-img-wrap">
+        <img src="${p.img}" alt="${p.name}" loading="lazy" />
+        <div class="product-img-overlay"></div>
+        <span class="product-tag">${p.tag}</span>
+      </div>
+      <div class="product-info">
+        <div><div class="product-name">${p.name}</div><div class="product-sub">${p.cat}</div></div>
+        <div style="text-align:right"><div class="product-price">${p.price}</div><div class="product-cta">Add →</div></div>
+      </div>
+    </article>`).join('');
+}
+renderProducts(PRODUCTS);
+function filterCat(btn, cat) {
+  document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  renderProducts(cat === 'All' ? PRODUCTS : PRODUCTS.filter(p => p.cat === cat));
+}
+
+// ─── FILM ───
+let filmPlaying = true, filmMuted = true;
+function toggleFilm() {
+  const v = document.getElementById('filmVideo');
+  if (v.paused) { v.play(); filmPlaying = true; } else { v.pause(); filmPlaying = false; }
+  document.getElementById('playIcon').style.display = filmPlaying ? 'none' : 'block';
+  document.getElementById('pauseIcon').style.display = filmPlaying ? 'block' : 'none';
+}
+function toggleMute() {
+  const v = document.getElementById('filmVideo');
+  filmMuted = !filmMuted;
+  v.muted = filmMuted;
+  document.getElementById('muteIcon').style.display = filmMuted ? 'block' : 'none';
+  document.getElementById('volIcon').style.display = filmMuted ? 'none' : 'block';
+  document.getElementById('muteLabel').textContent = filmMuted ? 'Tap volume for ambient score' : 'Score: Untitled, Atelier Sound Lab';
+}
+
+// ─── CONFIGURATOR ───
+let cfgColor = {id:'void',name:'Void Black',hex:'#0a0a0a'};
+let cfgMat = {id:'shell',name:'Tech Shell',price:0};
+let cfgStyle = {id:'bomber',name:'Bomber'};
+const AI_TIPS = {
+  'void+chrome': 'Void + Liquid Chrome — A heavy contrast. Pair with raw denim and matte boots.',
+  'iris+shell': 'Iris on Tech Shell — Reads urban. Style with cargos and a low-cut trainer.',
+  'bone+leather': 'Bone Vegetal Leather — Editorial. Try over wide tailored trousers.',
+};
+function selectColor(el) {
+  document.querySelectorAll('.swatch').forEach(s => s.classList.remove('active'));
+  el.classList.add('active');
+  cfgColor = {id: el.dataset.id, name: el.dataset.name, hex: el.style.background};
+  document.getElementById('colorName').textContent = cfgColor.name;
+  updateConfig();
+}
+function selectMat(el) {
+  document.querySelectorAll('.mat-item').forEach(m => m.classList.remove('active'));
+  el.classList.add('active');
+  cfgMat = {id: el.dataset.id, name: el.querySelector('.mat-name').textContent, price: parseInt(el.dataset.price)};
+  updateConfig();
+}
+function selectStyle(el) {
+  document.querySelectorAll('.style-item').forEach(s => s.classList.remove('active'));
+  el.classList.add('active');
+  cfgStyle = {id: el.dataset.id, name: el.textContent};
+  updateConfig();
+}
+function selectSize(el) {
+  document.querySelectorAll('.size-btn').forEach(s => s.classList.remove('active'));
+  el.classList.add('active');
+}
+function updateConfig() {
+  const sil = document.getElementById('configSilhouette');
+  const isParkaStyle = cfgStyle.id === 'parka';
+  const price = 980 + cfgMat.price + (isParkaStyle ? 220 : 0);
+  const tip = AI_TIPS[`${cfgColor.id}+${cfgMat.id}`] || `${cfgColor.name} on ${cfgMat.name} — a calm, considered silhouette. Pair with monochrome basics.`;
+  sil.style.background = cfgColor.hex === '#0a0a0a' ? '#111118' : cfgColor.hex + '22';
+  sil.style.borderColor = cfgColor.hex === '#0a0a0a' ? 'rgba(144,144,240,.3)' : cfgColor.hex + '66';
+  document.getElementById('configPreviewLabel').textContent = cfgStyle.name + ' — ' + cfgColor.name;
+  document.getElementById('configPreviewSub').textContent = cfgMat.name;
+  document.getElementById('configPrice').textContent = '€' + price.toLocaleString();
+  document.getElementById('configTip').textContent = tip;
+}
+
+// ─── AI STYLIST ───
+const CHAT_PRODUCTS = [
+  {name:'Chrome Bomber 04',price:'€1,490',img:'https://images.unsplash.com/photo-1551028719-00167b16eac5?w=200&q=80'},
+  {name:'Phantom Trainer',price:'€890',img:'https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=200&q=80'},
+  {name:'Signal Parka',price:'€2,250',img:'https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?w=200&q=80'},
+];
+function getReply(input) {
+  const t = input.toLowerCase();
+  if (t.includes('rain') || t.includes('wet')) return [
+    {text:"Got it — water-shedding shell, low-glare materials. I'd build around the Signal Parka."},
+    {text:"Here are three pieces that hold up under weather and still read editorial:", products: CHAT_PRODUCTS},
+  ];
+  if (t.includes('chrome') || t.includes('bomber')) return [
+    {text:"The Chrome Bomber is loud — let the rest of the look stay quiet. Matte black trousers, a low trainer, and a soft beanie."},
+    {text:"Pairings:", products: [CHAT_PRODUCTS[0], CHAT_PRODUCTS[1]]},
+  ];
+  if (t.includes('gallery') || t.includes('opening') || t.includes('under')) return [
+    {text:"Underground gallery means restraint with a single sharp gesture. I'd go full void with one chrome accent."},
+    {text:"Try this:", products: [CHAT_PRODUCTS[2], CHAT_PRODUCTS[1]]},
+  ];
+  return [
+    {text:"Noted. I'm reading that as a calm, considered direction."},
+    {text:"A few pieces from the current vault that would carry it:", products: CHAT_PRODUCTS},
+  ];
+}
+function renderMsg(msg, role) {
+  const container = document.createElement('div');
+  container.className = role === 'user' ? 'msg-user' : 'msg-ai';
+  const bubble = document.createElement('div');
+  bubble.className = role === 'user' ? 'msg-bubble-user' : 'msg-bubble-ai';
+  bubble.textContent = msg.text;
+  container.appendChild(bubble);
+  if (msg.products) {
+    const grid = document.createElement('div');
+    grid.className = 'msg-products';
+    msg.products.forEach(p => {
+      grid.innerHTML += `<div class="msg-product"><img src="${p.img}" alt="${p.name}" loading="lazy"/><div class="msg-product-info"><div class="msg-product-name">${p.name}</div><div class="msg-product-price">${p.price}</div></div></div>`;
+    });
+    container.appendChild(grid);
+  }
+  return container;
+}
+function sendChat(text) {
+  const msgs = document.getElementById('chatMessages');
+  msgs.appendChild(renderMsg({text}, 'user'));
+  const typing = document.createElement('div');
+  typing.className = 'msg-ai';
+  typing.innerHTML = '<div class="chat-typing"><div class="typing-dot"></div><div class="typing-dot"></div><div class="typing-dot"></div></div>';
+  msgs.appendChild(typing);
+  msgs.scrollTop = msgs.scrollHeight;
+  setTimeout(() => {
+    msgs.removeChild(typing);
+    getReply(text).forEach(r => msgs.appendChild(renderMsg(r, 'ai')));
+    msgs.scrollTop = msgs.scrollHeight;
+  }, 900);
+}
+function sendChatInput() {
+  const inp = document.getElementById('chatInput');
+  if (!inp.value.trim()) return;
+  sendChat(inp.value.trim());
+  inp.value = '';
+}
+
+// ─── SUSTAINABILITY COUNTERS ───
+let countersStarted = false;
+function startCounters() {
+  if (countersStarted) return;
+  countersStarted = true;
+  const targets = [{el:'stat0',n:92,s:'%'},{el:'stat1',n:64,s:'%'},{el:'stat2',n:100,s:'%'},{el:'stat3',n:0,s:''}];
+  targets.forEach(({el,n,s}) => {
+    const elem = document.getElementById(el);
+    const dur = 1400;
+    const start = performance.now();
+    const tick = (t) => {
+      const p = Math.min(1, (t - start) / dur);
+      const val = Math.round(n * (1 - Math.pow(1 - p, 3)));
+      elem.textContent = val + s;
+      if (p < 1) requestAnimationFrame(tick);
+    };
+    requestAnimationFrame(tick);
+  });
+}
+
+// ─── CONTACT ───
+function submitContact() {
+  const n = document.getElementById('cName').value.trim();
+  const e = document.getElementById('cEmail').value.trim();
+  const s = document.getElementById('cSubject').value.trim();
+  const m = document.getElementById('cMsg').value.trim();
+  if (!n || !e.includes('@') || !s || m.length < 5) { showToast('Error', 'Please fill all fields.'); return; }
+  document.getElementById('cName').value = '';
+  document.getElementById('cEmail').value = '';
+  document.getElementById('cSubject').value = '';
+  document.getElementById('cMsg').value = '';
+  showToast('Message received', 'The atelier will reach back within 48h.');
+}
+function toggleFaq(i) {
+  const a = document.getElementById('faq-' + i);
+  a.classList.toggle('open');
+}
+
+// ─── TOAST ───
+let toastTimer;
+function showToast(title, desc) {
+  const t = document.getElementById('toast');
+  document.getElementById('toastTitle').textContent = title;
+  document.getElementById('toastDesc').textContent = desc;
+  t.classList.add('show');
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => t.classList.remove('show'), 3500);
+}
+
+// ─── CLOSE MODALS ON OVERLAY CLICK ───
+document.getElementById('waitlistModal').addEventListener('click', function(e) {
+  if (e.target === this) closeWaitlist();
+});
+document.getElementById('applyModal').addEventListener('click', function(e) {
+  if (e.target === this) closeApply();
+});
+</script>
+</body>
+</html>
